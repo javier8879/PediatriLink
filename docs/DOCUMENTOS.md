@@ -91,8 +91,8 @@ Los datos estudiantiles actuales provienen de la plantilla institucional:
 
 ## 5. Demo y URLs
 
-- Web (familias): <https://implantacion-sistemas.infinityfreeapp.com/medicitas/>
-- Panel administrativo: <https://implantacion-sistemas.infinityfreeapp.com/medicitas/admin/>
+- Web (familias): <https://gabriel-escalante.infinityfreeapp.com/medicinas/paciente/>
+- Panel administrativo: <https://gabriel-escalante.infinityfreeapp.com/medicinas/admin/>
 - API local: `http://localhost:4000/api`
 - API pública temporal: túnel de Cloudflare (la URL cambia al reiniciarlo).
 - Clave administrativa: `pediatrilink-admin` (variable `MEDICITAS_ADMIN_KEY`).

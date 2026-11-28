@@ -3,6 +3,7 @@
   "appName": "PediatriLink Familias",
   "webDir": "dist",
   "server": {
+    "url": "https://gabriel-escalante.infinityfreeapp.com/medicinas/paciente/",
     "androidScheme": "http"
   },
   "android": {

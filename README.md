@@ -300,68 +300,47 @@ Los APK actuales ya vienen con `http://localhost:4000/api` y funcionan mientras:
 la API este levantada en este equipo (`npm run dev`) y el puente USB siga activo
 (`adb reverse tcp:4000 tcp:4000`). Si desconectas el cable, vuelve a ejecutar el comando.
 
-#### Web publicada en InfinityFree
+#### Web y APK publicadas en la nube (InfinityFree)
 
-La web de **PediatriLink** esta subida en una carpeta nueva, sin tocar la
-aplicacion PHP que ya existia en el hosting:
+La web está subida en `/htdocs/medicinas/` de la cuenta FTP y se sirve en:
 
-- Landing: `https://implantacion-sistemas.infinityfreeapp.com/medicitas/`
-- Familias: `https://implantacion-sistemas.infinityfreeapp.com/medicitas/paciente/`
-- Pediatras: `https://implantacion-sistemas.infinityfreeapp.com/medicitas/doctor/`
-- Administracion: `https://implantacion-sistemas.infinityfreeapp.com/medicitas/admin/`
+- Landing: `https://gabriel-escalante.infinityfreeapp.com/medicinas/`
+- Familias: `https://gabriel-escalante.infinityfreeapp.com/medicinas/paciente/`
+- Pediatras: `https://gabriel-escalante.infinityfreeapp.com/medicinas/doctor/`
+- Administración: `https://gabriel-escalante.infinityfreeapp.com/medicinas/admin/`
   (clave `pediatrilink-admin`)
-- API actual: `https://defeat-cut-chest-logs.trycloudflare.com/api`
-- Carpeta FTP: `/implantacion-sistemas.infinityfreeapp.com/htdocs/medicitas/`
+- API (proxy PHP): `https://gabriel-escalante.infinityfreeapp.com/medicinas/api/`
+- APKs: `https://gabriel-escalante.infinityfreeapp.com/medicinas/apk/`
+- QR de descarga: `https://gabriel-escalante.infinityfreeapp.com/medicinas/qr/`
 
-La web y el panel se compilaron con la URL del tunel actual. Si el tunel cambia,
-hay que ejecutar `npm run online`, recompilar con la nueva URL y volver a subir
-`web-paciente/dist`, `web-doctor/dist` y `web-admin/dist`.
+InfinityFree es **PHP/MySQL**, no ejecuta Node.js. Por eso `api/index.php` es un
+proxy que reenvía `/medicinas/api/*` al túnel HTTPS de Cloudflare donde corre la
+API Express + SQLite en este equipo. La web y las APK cargan la aplicación remota
+y llaman al proxy como mismo origen, así que el desafío JavaScript anti-bot se
+resuelve dentro del navegador/WebView y no bloquea a las apps.
 
-InfinityFree es **PHP/MySQL**, no ejecuta Node.js, y ademas impone un **desafio
-JavaScript anti-bot** a todas las peticiones. Consecuencias:
+Las APK publicadas llevan:
 
-- La API de MediCitas **no puede alojarse** en ese dominio: el servicio nativo de
-  las APK no puede resolver el desafio y el backend es Express + SQLite.
-- La web publicada funciona porque el navegador resuelve el desafio y llama a la
-  API del tunel de Cloudflare (CORS abierto).
-- Las APK apuntan a la API del tunel, no al dominio de InfinityFree.
+- `VITE_API_URL=https://gabriel-escalante.infinityfreeapp.com/medicinas/api`
+- `server.url` apuntando a la web remota de cada portal
 
-Para que el dominio sirva tambien la API hace falta un host **Node.js/VPS**
-(Render, Railway, Fly.io, un servidor propio...) o reescribir el backend en
-PHP/MySQL. La reescritura no es recomendable: el desafio anti-bot seguiria
-bloqueando al servicio en segundo plano de las APK.
+Por tanto **no necesitan cable USB ni `adb reverse`**: todo se descarga de la
+nube. La pantalla **Mi perfil > Servidor** sigue permitiendo cambiar la URL sin
+recompilar.
 
-#### Servicio online (tunel HTTPS)
+#### Servicio online (túnel HTTPS)
 
-Para usar las apps sin cable ni estar en la misma red:
+Para mantener la API accesible desde la nube:
 
 ```bash
-npm run online          # arranca la API y abre un tunel de Cloudflare
+npm run online          # arranca la API y abre un túnel de Cloudflare
 ```
 
-El comando imprime una URL publica del tipo
-`https://algo-aleatorio.trycloudflare.com` con:
-
-- API: `https://.../api`
-- Web paciente: `https://.../paciente/`
-- Web doctor: `https://.../doctor/`
-
-Para compilar las APK contra esa URL:
-
-```bash
-VITE_API_URL="https://algo-aleatorio.trycloudflare.com/api" npm run android:apk
-npm run android:install
-```
-
-Tambien puedes cambiar el servidor sin recompilar desde **Mi perfil > Servidor**
-(la app pide volver a iniciar sesion).
-
-**Importante**: el tunel rapido de Cloudflare es temporal. La URL cambia cada
-vez que se reinicia y solo funciona mientras este equipo y el proceso del tunel
-sigan encendidos. Si el entorno se reinicia, hay que ejecutar `npm run online`
-de nuevo, recompilar con la nueva URL y volver a subir la web al hosting. Para una URL fija de produccion hace falta un dominio + tunel
-con nombre de Cloudflare o desplegar la API en un VPS/PaaS. Mientras el tunel
-este publico, cualquiera con la URL puede acceder a los datos de demostracion.
+Cuando el túnel cambia solo hay que actualizar `$UPSTREAM` en
+`api/index.php` y volver a subir ese archivo por FTP; las APK no se tocan.
+El túnel rápido es temporal: mientras este equipo siga encendido, la URL se
+mantiene; si se reinicia, se genera una nueva. Para producción hace falta un
+túnel con nombre de Cloudflare o un VPS/PaaS con URL fija.
 
 Alternativa en la misma red Wi-Fi: `http://<IP-DEL-EQUIPO>:4000/api`. La API
 escucha en todas las interfaces; comprueba que el firewall no bloquee el puerto.

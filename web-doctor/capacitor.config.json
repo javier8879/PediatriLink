@@ -3,6 +3,7 @@
   "appName": "PediatriLink Pediatras",
   "webDir": "dist",
   "server": {
+    "url": "https://gabriel-escalante.infinityfreeapp.com/medicinas/doctor/",
     "androidScheme": "http"
   },
   "android": {
