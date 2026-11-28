@@ -1,0 +1,13 @@
+{
+	"appId": "es.medicitas.paciente",
+	"appName": "PediatriLink Familias",
+	"webDir": "dist",
+	"server": {
+		"url": "https://gabriel-escalante.infinityfreeapp.com/medicinas/paciente/",
+		"androidScheme": "http"
+	},
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#0b1020"
+	}
+}

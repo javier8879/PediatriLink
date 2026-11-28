@@ -1,0 +1,13 @@
+{
+	"appId": "es.medicitas.doctor",
+	"appName": "PediatriLink Pediatras",
+	"webDir": "dist",
+	"server": {
+		"url": "https://gabriel-escalante.infinityfreeapp.com/medicinas/doctor/",
+		"androidScheme": "http"
+	},
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#0b1020"
+	}
+}
