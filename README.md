@@ -8,6 +8,18 @@ empaquetarse por separado en Android con Capacitor).
 > Resumen completo del proyecto, arquitectura, funcionalidades y roadmap:
 > [`RESUMEN.md`](RESUMEN.md).
 
+## Descarga de APKs (v1.0.0)
+
+Escanea el QR de cada aplicación o usa el enlace directo. La hoja imprimible con
+ambos códigos está en [`docs/qr-descarga-apks.png`](docs/qr-descarga-apks.png).
+
+| Aplicación | QR de descarga | Enlace directo |
+|---|---|---|
+| Portal de Familias | <img src="docs/qr-descarga-paciente.png" width="180" alt="QR APK Familias"> | [medicitas-paciente.apk](https://github.com/javier8879/PediatriLink/releases/download/v1.0.0/medicitas-paciente.apk) |
+| Portal del Pediatra | <img src="docs/qr-descarga-doctor.png" width="180" alt="QR APK Pediatra"> | [medicitas-doctor.apk](https://github.com/javier8879/PediatriLink/releases/download/v1.0.0/medicitas-doctor.apk) |
+
+Código fuente, documentos y capturas: [release v1.0.0](https://github.com/javier8879/PediatriLink/releases/tag/v1.0.0).
+
 ```
 medicitas/
 ├── packages/shared/     # Nucleo compartido: planes, cliente API, tema, iconos
