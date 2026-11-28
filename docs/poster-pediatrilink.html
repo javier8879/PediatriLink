@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>PediatriLink · Póster VI TECNOFINGNOVA 2026</title>
+<style>
+  @page { size: 900mm 1200mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { margin: 0; }
+  .poster {
+    position: relative;
+    width: 900mm;
+    height: 1200mm;
+    overflow: hidden;
+    background: #ffffff url('poster-assets/plantilla-fondo.jpeg') center / 100% 100% no-repeat;
+    color: #10243a;
+    font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+  }
+  .content {
+    position: absolute;
+    top: 158mm;
+    left: 30mm;
+    right: 30mm;
+    bottom: 24mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Cabecera: título + autores ---------- */
+  .top {
+    display: grid;
+    grid-template-columns: 56% 40%;
+    gap: 4%;
+    align-items: start;
+  }
+  h1 {
+    font-size: 23.5mm;
+    line-height: 1.06;
+    letter-spacing: -0.2mm;
+    color: #0b2a4a;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-top: 2mm;
+  }
+  .subtitle {
+    margin-top: 3mm;
+    font-size: 6.4mm;
+    line-height: 1.25;
+    color: #1f5fa8;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .authors h3 {
+    font-size: 9.2mm;
+    color: #0b2a4a;
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+    letter-spacing: 0.2mm;
+  }
+  .authors p {
+    font-size: 10mm;
+    line-height: 1.25;
+    margin-bottom: 2.4mm;
+    color: #18324d;
+  }
+  .authors p span {
+    font-size: 7.1mm;
+    color: #3d5b78;
+  }
+  .authors .affiliation {
+    margin-top: 4mm;
+    padding-top: 3mm;
+    border-top: 0.5mm solid #cfe0ef;
+    font-size: 7mm;
+    line-height: 1.28;
+  }
+  .authors .affiliation strong { color: #0b2a4a; }
+
+  /* ---------- Cuerpo en dos columnas ---------- */
+  .body {
+    display: grid;
+    grid-template-columns: 53.5% 42%;
+    gap: 5%;
+    margin-top: 9mm;
+    flex: 1;
+  }
+  .col { display: flex; flex-direction: column; gap: 6mm; justify-content: space-between; }
+
+  .section { break-inside: avoid; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+    margin-bottom: 2mm;
+  }
+  .num {
+    width: 16mm;
+    height: 16mm;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #1f5fa8;
+    color: #ffffff;
+    font-size: 9.6mm;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  h2 {
+    font-size: 18mm;
+    line-height: 1;
+    color: #0b2a4a;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.1mm;
+  }
+  .rule {
+    height: 0.75mm;
+    background: linear-gradient(90deg, #1f5fa8, #2aa7d6 60%, rgba(42,167,214,0));
+    margin-bottom: 2.4mm;
+  }
+  .section p {
+    font-size: 12.65mm;
+    line-height: 1.23;
+    text-align: justify;
+    margin-bottom: 2.7mm;
+    color: #16304a;
+  }
+  .section p:last-child { margin-bottom: 0; }
+  .section strong { color: #0b2a4a; }
+  .cite { color: #1f5fa8; }
+  .keywords {
+    font-size: 4.7mm;
+    line-height: 1.35;
+    color: #3d5b78;
+    margin-top: 2mm;
+    text-align: left;
+  }
+
+  /* ---------- Resultados ---------- */
+  .results-intro { margin-bottom: 2.5mm; }
+
+  .arch {
+    border: 0.45mm solid #b9d4e9;
+    border-radius: 3mm;
+    background: rgba(239, 247, 253, 0.9);
+    padding: 3mm;
+    margin: 1mm 0 1mm;
+  }
+  .arch-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2mm;
+  }
+  .arch-box {
+    border-radius: 2mm;
+    padding: 3mm 2mm;
+    text-align: center;
+    font-size: 5.4mm;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0b2a4a;
+  }
+  .arch-box.one { background: #d9ecfb; border: 0.35mm solid #8fc3e6; }
+  .arch-box.two { background: #e8e1fb; border: 0.35mm solid #b9a6ef; }
+  .arch-box.three { background: #fdf0d8; border: 0.35mm solid #efc37c; }
+  .arch-mid {
+    margin: 1.6mm 8mm;
+    padding: 1.8mm;
+    text-align: center;
+    background: #1f5fa8;
+    color: #ffffff;
+    border-radius: 2mm;
+    font-size: 5.3mm;
+    font-weight: 700;
+  }
+  .arch-db {
+    margin: 0 18mm;
+    padding: 1.8mm;
+    text-align: center;
+    background: #0b2a4a;
+    color: #ffffff;
+    border-radius: 2mm;
+    font-size: 5.3mm;
+    font-weight: 700;
+  }
+  .arch-arrow {
+    text-align: center;
+    color: #1f5fa8;
+    font-size: 4mm;
+    line-height: 1;
+    margin: 1mm 0;
+  }
+  .caption {
+    font-size: 7.1mm;
+    color: #3d5b78;
+    text-align: center;
+    margin-top: 1mm;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5mm;
+    margin: 1mm 0;
+  }
+  .metric {
+    border: 0.45mm solid #b9d4e9;
+    border-radius: 2.5mm;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 3mm 2.5mm;
+    text-align: center;
+  }
+  .metric .big {
+    font-size: 14.2mm;
+    font-weight: 800;
+    color: #1f5fa8;
+    line-height: 1.05;
+  }
+  .metric .lbl {
+    font-size: 7.1mm;
+    color: #3d5b78;
+    line-height: 1.2;
+    margin-top: 1mm;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5mm;
+    margin-top: 2mm;
+  }
+  .shot {
+    border: 0.45mm solid #b9d4e9;
+    border-radius: 2mm;
+    overflow: hidden;
+    background: #0b1020;
+  }
+  .shot img {
+    width: 100%;
+    height: 66.5mm;
+    object-fit: cover;
+    display: block;
+  }
+  .shot span {
+    display: block;
+    padding: 1.2mm;
+    font-size: 4.2mm;
+    color: #dbe9f7;
+    background: #0b2a4a;
+    text-align: center;
+  }
+
+  /* ---------- Tabla ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.6mm;
+    background: rgba(255, 255, 255, 0.78);
+    border: 0.45mm solid #b9d4e9;
+  }
+  th {
+    background: #1f5fa8;
+    color: #ffffff;
+    text-align: left;
+    padding: 2.8mm;
+    font-size: 4.8mm;
+    text-transform: uppercase;
+    letter-spacing: 0.1mm;
+  }
+  td {
+    padding: 2.8mm;
+    border-top: 0.3mm solid #d8e6f2;
+    line-height: 1.25;
+    color: #16304a;
+  }
+  tr:nth-child(even) td { background: #f3f9fe; }
+
+  /* ---------- Referencias y QR ---------- */
+  
+  .band-top, .band-bottom {
+    display: grid;
+    grid-template-columns: 53.5% 42%;
+    gap: 5%;
+  }
+  .band-top { margin-top: 8.5mm; }
+  .band-bottom { margin-top: 6.5mm; }
+  .band-left, .band-right { display: flex; flex-direction: column; gap: 8.2mm; min-width: 0; }
+  .results-band { margin-top: 5.5mm; }
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1.1fr;
+    gap: 4mm;
+    align-items: start;
+    margin-top: 2mm;
+  }
+  .metric-col, .table-col { min-width: 0; }
+  .results-grid .metrics { grid-template-columns: repeat(3, 1fr); gap: 2mm; margin: 0; }
+  .results-grid .metric { padding: 2.5mm 1.5mm; }
+  .results-grid .metric .big { font-size: 9mm; }
+  .results-grid .metric .lbl { font-size: 3.8mm; }
+  .results-grid table { font-size: 4.4mm; }
+  .results-grid th { font-size: 4.1mm; padding: 2mm; }
+  .results-grid td { padding: 2mm; }
+  .results-grid .caption { font-size: 4mm; }
+  .refs { margin-top: auto; padding-top: 6mm; }
+
+  .band-bottom .band-right {
+    background: rgba(255, 255, 255, 0.68);
+    border-radius: 3mm;
+  }
+  .refs {
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 3mm;
+    margin-top: auto;
+    font-size: 5.9mm;
+    line-height: 1.28;
+    color: #16304a;
+    padding-right: 14mm;
+  }
+  .ia-note {
+    font-size: 5mm;
+    line-height: 1.25;
+    color: #3d5b78;
+    margin-bottom: 2mm;
+  }
+  .refs h2 {
+    font-size: 11mm;
+    margin-bottom: 1.5mm;
+  }
+  .refs p {
+    margin-bottom: 1.1mm;
+    padding-left: 5mm;
+    text-indent: -5mm;
+  }
+  .refs .ia-note {
+    padding-left: 0;
+    text-indent: 0;
+    margin: 0 0 2mm 0;
+  }
+  .qr-card {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    gap: 4mm;
+    margin-top: 2mm;
+    padding: 2.5mm;
+    border: 0.4mm solid #b9d4e9;
+    border-radius: 2.5mm;
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .qr-card img { width: 40mm; height: 40mm; }
+  .qr-card .qt { font-size: 3.9mm; line-height: 1.35; color: #16304a; overflow-wrap: anywhere; word-break: break-word; }
+  .qr-card .qt strong { color: #0b2a4a; }
+
+  /* --- legibilidad global --- */
+  .keywords { font-size: 8.4mm; line-height: 1.25; }
+  .arch-box { font-size: 6.4mm; }
+  .arch-mid, .arch-db { font-size: 6.2mm; }
+  .arch-arrow { font-size: 5mm; }
+  .results-grid table { font-size: 6.2mm; }
+  .results-grid th { font-size: 6mm; padding: 2.2mm; }
+  .results-grid td { padding: 2.2mm; font-size: 6.2mm; }
+  .results-grid .caption { font-size: 6mm; }
+  .results-grid .metric .big { font-size: 13mm; }
+  .results-grid .metric .lbl { font-size: 5.8mm; }
+  .shot span { font-size: 6mm; }
+  .qr-card .qt { font-size: 5.2mm; }
+  .ia-note { font-size: 5.6mm; }
+  .refs { font-size: 5.8mm; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="content">
+
+    <div class="top">
+      <div>
+        <h1>PediatriLink: sistema de gestión de citas médicas pediátricas con asignación dinámica</h1>
+        <div class="subtitle">PediatriLink: pediatric medical appointment management system with dynamic assignment</div>
+      </div>
+      <div class="authors">
+        <h3>Autores</h3>
+        <p>Gabriel A. Escalante M.<br /><span>ORCID 0009-0005-5754-5559 · gabrielescalante177@ujgh.edu.ve</span></p>
+        <p>Javier A. Suárez B.<br /><span>ORCID 0009-0002-9396-2681 · javiersuarez366@ujgh.edu.ve</span></p>
+        <p>Docente tutor: M. Sc. Luis M. Soto G. (Ing.)<br /><span>luis.soto@ujgh.edu.ve</span></p>
+        <div class="affiliation">
+          <strong>Adscripción Institucional</strong><br />
+          UJGH · Facultad de Ingeniería · Pregrado; tutor coautor.
+          Eje: Ingeniería de Software y Gestión de Software.
+        </div>
+      </div>
+    </div>
+
+    <div class="band-top">
+      <div class="band-left">
+<section class="section">
+          <div class="sec-head"><span class="num">1</span><h2>Resumen</h2></div>
+          <div class="rule"></div>
+          <p>
+            Se desarrolló PediatriLink, sistema web y móvil para gestionar citas pediátricas con asignación
+            dinámica de consultorios. Se aplicó una investigación descriptiva con desarrollo
+            tecnológico y cuatro iteraciones Scrum; se construyeron dos portales, dos APK y un panel
+            administrativo, y se validaron 32 escenarios de caja negra. Los resultados mostraron reserva
+            presencial y por videoconsulta, cálculo de huecos, asignación automática de consultorios y
+            ocupación en tiempo real. Se concluyó que integrar agenda, disponibilidad y consultorios reduce
+            la coordinación manual y mejora la trazabilidad; la validación fue funcional y no clínica.
+          </p>
+          <p class="keywords"><strong>Palabras clave:</strong> citas médicas; pediatría; agendamiento dinámico; consultorios; ingeniería de software.</p>
+        </section>
+<section class="section">
+          <div class="sec-head"><span class="num">3</span><h2>Metodología</h2></div>
+          <div class="rule"></div>
+          <p>
+            Investigación descriptiva con desarrollo tecnológico, enfoque mixto y cuatro iteraciones Scrum.
+            La unidad de análisis fue el proceso de agendamiento y asignación de consultorios. Se aplicaron
+            revisión documental, entrevistas, observación, prototipado y pruebas de caja negra. Se
+            construyeron dos portales y un panel con React, Express y SQLite; la validez se apoyó en el
+            tutor y la repetibilidad de 32 escenarios.
+          </p>
+        </section>
+      </div>
+      <div class="band-right">
+<section class="section">
+          <div class="sec-head"><span class="num">2</span><h2>Fundamentación teórica</h2></div>
+          <div class="rule"></div>
+          <p><strong>Modelo de Aceptación de Tecnología.</strong> La utilidad y la facilidad de uso explican
+            la adopción de la plataforma (Davis, 1989; Venkatesh et al., 2003).</p>
+          <p><strong>Teoría de colas y agendamiento dinámico.</strong> Capacidad, duración de huecos y
+            ventana de reserva regulan la espera (Little, 1961; Green y Savin, 2008; Gupta y Denton,
+            2008); la disponibilidad se recalcula con citas y ausencias (Ahmadi-Javid et al., 2017;
+            Samorani y LaGanga, 2015).</p>
+          <p><strong>Ingeniería de software y salud digital.</strong> El prototipado incremental y Scrum
+            permiten un MVP verificable (Pressman y Maxim, 2020; Schwaber y Sutherland, 2020); la
+            telemedicina exige privacidad y trazabilidad (WHO, 2023).</p>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="results-band">
+<section class="section">
+          <div class="sec-head"><span class="num">4</span><h2>Resultados</h2></div>
+          <div class="rule"></div>
+          <p class="results-intro">
+            El prototipo integró registro, búsqueda de pediatras, reserva presencial y por videoconsulta,
+            agenda, informes, chat, notificaciones y dos APK. La asignación busca un consultorio libre
+            compatible con sede y especialidad; si no existe, la cita queda para reasignación. El panel
+            permite crear consultorios, ver ocupación y reasignar. Los 32 escenarios fueron exitosos (100 %).
+          </p>
+
+          <div class="results-grid">
+<div class="arch">
+            <div class="arch-row">
+              <div class="arch-box one">Portal de Familias<br /><small>React + Vite + APK</small></div>
+              <div class="arch-box two">Portal del Pediatra<br /><small>React + Vite + APK</small></div>
+              <div class="arch-box three">Administración<br /><small>Consultorios y ocupación</small></div>
+            </div>
+            <div class="arch-arrow">▼</div>
+            <div class="arch-mid">API REST · Express · JWT · reglas de plan · asignación de consultorios</div>
+            <div class="arch-arrow">▼</div>
+            <div class="arch-db">SQLite · citas · consultorios · notas · chat · notificaciones</div>
+            <div class="caption">Figura 1. Arquitectura de PediatriLink. Fuente: elaboración propia (2026).</div>
+          </div>
+
+          <div class="metric-col">
+<div class="metrics">
+            <div class="metric">
+              <div class="big">32/32</div>
+              <div class="lbl">pruebas de caja negra superadas</div>
+            </div>
+            <div class="metric">
+              <div class="big">6</div>
+              <div class="lbl">consultorios gestionados en la demo</div>
+            </div>
+            <div class="metric">
+              <div class="big">2–3 min</div>
+              <div class="lbl">tiempo objetivo de gestión de cita</div>
+            </div>
+          </div>
+          <div class="caption">Figura 2. Indicadores del prototipo. Fuente: elaboración propia (2026).</div>
+</div>
+
+          <div class="table-col">
+<table style="margin-top:2.5mm">
+            <thead>
+              <tr><th>Módulo</th><th>Funciones principales</th><th>Acceso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Familias</td><td>Registro, reserva, historial, informes, chat</td><td>Familiar / tutor</td></tr>
+              <tr><td>Pediatras</td><td>Agenda, confirmación, notas clínicas, métricas</td><td>Pediatra</td></tr>
+              <tr><td>Administración</td><td>Consultorios, ocupación, asignación y reasignación</td><td>Administrador</td></tr>
+            </tbody>
+          </table>
+          <div class="caption">Tabla 1. Módulos y roles del sistema. Fuente: elaboración propia (2026).</div>
+</div>
+</div>
+<div class="shots">
+            <div class="shot"><img src="poster-assets/familias.png" alt="Portal de familias" /><span>Portal de Familias</span></div>
+            <div class="shot"><img src="poster-assets/pediatras.png" alt="Agenda del pediatra" /><span>Agenda con consultorio</span></div>
+            <div class="shot"><img src="poster-assets/admin.png" alt="Panel administrativo" /><span>Panel administrativo</span></div>
+          </div>
+          <div class="caption">Figura 3. Portales de familias, pediatras y administración. Fuente: elaboración propia (2026).</div>
+
+
+        </section>
+    </div>
+
+    <div class="band-bottom">
+      <div class="band-left">
+<section class="section">
+          <div class="sec-head"><span class="num">5</span><h2>Discusiones</h2></div>
+          <div class="rule"></div>
+          <p>
+            Los resultados confirman utilidad y facilidad de uso del TAM (Davis, 1989; Venkatesh et al.,
+            2003). La asignación de consultorio amplía la literatura de agendamiento (Ahmadi-Javid et al.,
+            2017; Gupta y Denton, 2008): la cita consume horario y espacio. Confirmar sin consultorio
+            prioriza el acceso y deja la reasignación al panel (Samorani y LaGanga, 2015). Limitaciones: validación funcional y SQLite.
+          </p>
+        </section>
+        <div class="qr-card">
+            <img src="poster-assets/qr.png" alt="QR de la demo" />
+            <div class="qt">
+              <strong>Demo:</strong> https://implantacion-sistemas.infinityfreeapp.com/medicitas/<br />
+              Familias y pediatras: <strong>demo1234</strong><br />
+              Administración: <strong>pediatrilink-admin</strong>
+            </div>
+          </div>
+      </div>
+      <div class="band-right">
+<section class="section">
+          <div class="sec-head"><span class="num">6</span><h2>Conclusiones</h2></div>
+          <div class="rule"></div>
+          <p>
+            PediatriLink integró agendamiento, disponibilidad y consultorios. Cumplió los objetivos, superó
+            32 escenarios y entregó dos APK y un panel administrativo. La asignación automática redujo la
+            coordinación manual y la ocupación visible aportó transparencia.
+          </p>
+        </section>
+<section class="section">
+          <div class="sec-head"><span class="num">7</span><h2>Recomendaciones</h2></div>
+          <div class="rule"></div>
+          <p>
+            Se recomienda un piloto con usuarios reales para medir tiempos e inasistencias; migrar a
+            PostgreSQL, activar notificaciones push y aplicar accesibilidad WCAG. Las líneas futuras
+            incluyen predicción de inasistencias e interoperabilidad clínica.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="refs">
+      <p class="ia-note"><strong>Declaración de uso de IA:</strong> se emplearon asistentes de lenguaje como apoyo de redacción y formato; participación estimada del 20 %. Los autores validaron el contenido.</p>
+      <h2>Referencias bibliográficas</h2>
+      <p>Ahmadi-Javid, A., Jalali, Z., &amp; Klassen, K. J. (2017). Outpatient appointment systems in healthcare: A review of optimization studies. <em>European Journal of Operational Research, 258</em>(1), 3–34.</p>
+      <p>Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <em>MIS Quarterly, 13</em>(3), 319–340.</p>
+      <p>Green, L. V., &amp; Savin, S. (2008). Reducing delays for medical appointments: A queueing approach. <em>Operations Research, 56</em>(6), 1526–1538. https://doi.org/10.1287/opre.1080.0575</p>
+      <p>Gupta, D., &amp; Denton, B. (2008). Appointment scheduling in health care: Challenges and opportunities. <em>IIE Transactions, 40</em>(9), 800–819.</p>
+      <p>Little, J. D. C. (1961). A proof for the queuing formula: L = λW. <em>Operations Research, 9</em>(3), 383–387.</p>
+      <p>Pressman, R. S., &amp; Maxim, B. R. (2020). <em>Software engineering: A practitioner's approach</em> (9th ed.). McGraw-Hill.</p>
+      <p>Samorani, M., &amp; LaGanga, L. R. (2015). Outpatient appointment scheduling given individual day-dependent no-show predictions. <em>European Journal of Operational Research, 240</em>(1), 245–257.</p>
+      <p>Schwaber, K., &amp; Sutherland, J. (2020). <em>The Scrum Guide</em>. Scrum.org.</p>
+      <p>Venkatesh, V., Morris, M. G., Davis, G. B., &amp; Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. <em>MIS Quarterly, 27</em>(3), 425–478.</p>
+      <p>World Health Organization. (2023). <em>Ethics and governance of artificial intelligence for health</em>. WHO.</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PediatriLink</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(800px 500px at 10% 0%, rgba(79,140,255,.22), transparent 60%),
+        radial-gradient(700px 500px at 100% 100%, rgba(34,211,238,.12), transparent 60%),
+        #070b16;
+      color: #eef2ff;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    main { width: 100%; max-width: 620px; }
+    h1 { margin: 0 0 .2rem; font-size: 2.1rem; letter-spacing: -.035em; }
+    p.sub { margin: 0 0 1.6rem; color: #93a2c4; line-height: 1.5; }
+    a.card {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin: .7rem 0;
+      padding: 1rem 1.1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+      color: #eef2ff;
+      text-decoration: none;
+      box-shadow: 0 20px 50px -30px #000;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    a.card:hover { border-color: rgba(79,140,255,.5); transform: translateY(-2px); }
+    a.card.admin:hover { border-color: rgba(245,158,11,.55); }
+    .icon {
+      width: 44px; height: 44px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f8cff, #22d3ee);
+      color: #05101f; font-weight: 800; font-size: 1.1rem;
+    }
+    a.card.doctor .icon { background: linear-gradient(135deg, #8b5cf6, #4f8cff); }
+    a.card.admin .icon { background: linear-gradient(135deg, #f59e0b, #fb923c); }
+    strong { display: block; font-size: 1rem; }
+    small { display: block; margin-top: .15rem; color: #93a2c4; font-weight: 400; }
+    .foot { margin-top: 1.6rem; color: #6d7c9e; font-size: .78rem; line-height: 1.6; }
+    code { background: rgba(255,255,255,.07); padding: .1rem .35rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PediatriLink</h1>
+    <p class="sub">
+      Sistema de Gestión de Citas Médicas Pediátricas con Asignación Dinámica.
+      Tres portales: familias, pediatras y administración.
+    </p>
+
+    <a class="card" href="./paciente/">
+      <span class="icon">P</span>
+      <span>
+        <strong>Portal de Familias</strong>
+        <small>Reserva citas para tu hijo/a, historial, informes y mensajes</small>
+      </span>
+    </a>
+
+    <a class="card doctor" href="./doctor/">
+      <span class="icon">P</span>
+      <span>
+        <strong>Portal del Pediatra</strong>
+        <small>Agenda pediátrica, pacientes, informes clínicos y métricas</small>
+      </span>
+    </a>
+
+    <a class="card admin" href="./admin/">
+      <span class="icon">A</span>
+      <span>
+        <strong>Administración</strong>
+        <small>Consultorios, ocupación y asignación dinámica de citas</small>
+      </span>
+    </a>
+
+    <p class="foot">
+      Demo con datos pediátricos de ejemplo · contraseña <code>demo1234</code> para familias y
+      pediatras. El acceso de administración usa una clave propia.
+    </p>
+  </main>
+</body>
+</html>

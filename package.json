@@ -1,0 +1,38 @@
+{
+  "name": "medicitas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PediatriLink - Sistema de Gestión de Citas Médicas Pediátricas con Asignación Dinámica. Portales de familias y pediatras + panel administrativo de consultorios.",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "web-paciente",
+    "web-doctor",
+    "web-admin"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,paciente,doctor,admin -c cyan,magenta,green,yellow \"npm:dev:api\" \"npm:dev:paciente\" \"npm:dev:doctor\" \"npm:dev:admin\"",
+    "dev:api": "npm run dev --workspace @medicitas/server",
+    "dev:paciente": "npm run dev --workspace @medicitas/web-paciente",
+    "dev:doctor": "npm run dev --workspace @medicitas/web-doctor",
+    "build": "npm run build --workspace @medicitas/web-paciente && npm run build --workspace @medicitas/web-doctor && npm run build --workspace @medicitas/web-admin",
+    "start": "npm run start --workspace @medicitas/server",
+    "seed": "npm run seed --workspace @medicitas/server",
+    "reset": "npm run reset --workspace @medicitas/server",
+    "test:api": "npm run test:api --workspace @medicitas/server",
+    "android:sync": "npm run android:sync --workspace @medicitas/web-paciente && npm run android:sync --workspace @medicitas/web-doctor",
+    "android:apk": "bash tools/build-apk.sh",
+    "android:install": "bash tools/install-apk.sh",
+    "online": "bash tools/serve-online.sh",
+    "dev:admin": "npm run dev --workspace @medicitas/web-admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@medicitas/web-paciente": "^1.0.0"
+  }
+}

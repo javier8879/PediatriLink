@@ -1,0 +1,12 @@
+{
+  "appId": "es.medicitas.doctor",
+  "appName": "PediatriLink Pediatras",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b1020"
+  }
+}

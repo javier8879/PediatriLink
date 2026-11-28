@@ -1,0 +1,12 @@
+{
+  "appId": "es.medicitas.paciente",
+  "appName": "PediatriLink Familias",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b1020"
+  }
+}

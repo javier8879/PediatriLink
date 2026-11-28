@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+
+# Compilaciones y cachés de Android (los assets public se conservan)
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/.kotlin/
+local.properties
+
+# Firma y secretos locales: NUNCA publicar
+keystore/
+*.jks
+*.keystore
+*.apk
+
+# Base de datos local y logs
+server/data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Sistema operativo
+.DS_Store

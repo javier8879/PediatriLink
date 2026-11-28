@@ -1,0 +1,21 @@
+{
+  "name": "@medicitas/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./api.js": "./api.js",
+    "./theme.css": "./theme.css",
+    "./ui.js": "./ui.js",
+    "./icons.jsx": "./icons.jsx",
+    "./session.js": "./session.js",
+    "./SavedAccounts.jsx": "./SavedAccounts.jsx",
+    "./demoAccounts.js": "./demoAccounts.js",
+    "./DemoAccounts.jsx": "./DemoAccounts.jsx",
+    "./NotificationSettings.jsx": "./NotificationSettings.jsx",
+    "./nativeNotifications.js": "./nativeNotifications.js",
+    "./nativeSession.js": "./nativeSession.js"
+  }
+}
